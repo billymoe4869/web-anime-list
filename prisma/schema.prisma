@@ -1,0 +1,34 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+
+
+generator client {
+  provider = "prisma-client-js"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "mysql"
+  url      = env("DATABASE_URL")
+}
+
+model Collections {
+  id                Int @id @default(autoincrement())
+  anime_mal_id      String
+  anime_title       String?
+  image_url         String?
+  user_email        String
+
+  @@unique([user_email, anime_mal_id])
+}
+
+
+model Comment {
+  id              Int @id @default(autoincrement())
+  anime_mal_id    String
+  user_email      String
+  comment         String
+  username        String
+  anime_title     String
+} 
